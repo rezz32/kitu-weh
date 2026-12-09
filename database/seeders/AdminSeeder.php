@@ -2,26 +2,22 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Admin;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class AdminSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         Admin::updateOrCreate(
             ['email' => 'admin@example.com'],
             [
-                'name' => 'Admin Super',
+                'name' => 'Atmin',
                 'password' => Hash::make('password'),
             ]
         );
 
         $this->command->info('✅ Admin berhasil dibuat!');
     }
-
-    
 }

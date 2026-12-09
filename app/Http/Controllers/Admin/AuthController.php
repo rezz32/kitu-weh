@@ -10,28 +10,37 @@ class AuthController extends Controller
 {
     public function showLoginForm()
     {
-        // Jika admin sudah login, arahkan langsung ke dashboard
         if (Auth::guard('admin')->check()) {
             return redirect()->route('murids.index');
         }
 
-        return view('/login');
+        return view('admin.login');
     }
 
     public function login(Request $request)
     {
-        $credentials = $request->only('email', 'password');
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+        ]);
 
-        if (Auth::guard('admin')->attempt($credentials)) {
-            return redirect()->intended('/murids/index');
+        if (Auth::guard('admin')->attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
+
+            return redirect()->intended(route('murids.index'));
         }
 
-        return back()->withErrors(['email' => 'Email atau password salah']);
+        return back()->withErrors([
+            'email' => 'Email atau password salah',
+        ])->onlyInput('email');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::guard('admin')->logout();
-        return redirect('/login');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('admin.login');
     }
 }

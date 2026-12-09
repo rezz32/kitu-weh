@@ -136,9 +136,15 @@
     </style>
 </head>
 <body>
+    @php
+        $isAdmin = Auth::guard('admin')->check();
+        $isWebUser = Auth::guard('web')->check();
+        $activeUser = Auth::guard('admin')->user() ?? Auth::guard('web')->user();
+    @endphp
+
     <nav class="navbar navbar-expand-lg navbar-p3r">
         <div class="container">
-            <a class="navbar-brand navbar-brand-p3r" href="{{ route('murids.index') }}">
+            <a class="navbar-brand navbar-brand-p3r" href="{{ ($isAdmin || $isWebUser) ? route('murids.index') : route('login') }}">
                 <i class="fa-solid fa-moon me-2 text-info"></i>TARTARUS
                 <span class="brand-badge">DB</span>
             </a>
@@ -149,32 +155,35 @@
 
             <div class="collapse navbar-collapse" id="p3rNavbar">
                 <ul class="navbar-nav ms-auto align-items-center">
-                    @auth
+                    @if ($isAdmin || $isWebUser)
                         <li class="nav-item">
                             <a class="nav-link nav-link-p3r {{ request()->routeIs('murids.*') ? 'active' : '' }}"
                                href="{{ route('murids.index') }}">
                                 <i class="fa-solid fa-user-graduate me-1"></i> Murids
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link nav-link-p3r {{ request()->routeIs('rombels.*') ? 'active' : '' }}"
-                               href="{{ route('rombels.index') }}">
-                                <i class="fa-solid fa-layer-group me-1"></i> Rombels
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link nav-link-p3r {{ request()->routeIs('rayons.*') ? 'active' : '' }}"
-                               href="{{ route('rayons.index') }}">
-                                <i class="fa-solid fa-compass me-1"></i> Rayons
-                            </a>
-                        </li>
+
+                        @if ($isAdmin)
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-p3r {{ request()->routeIs('rombels.*') ? 'active' : '' }}"
+                                   href="{{ route('rombels.index') }}">
+                                    <i class="fa-solid fa-layer-group me-1"></i> Rombels
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-p3r {{ request()->routeIs('rayons.*') ? 'active' : '' }}"
+                                   href="{{ route('rayons.index') }}">
+                                    <i class="fa-solid fa-compass me-1"></i> Rayons
+                                </a>
+                            </li>
+                        @endif
 
                         <li class="nav-item ms-lg-3 mt-2 mt-lg-0 d-flex align-items-center gap-2">
                             <span class="text-info fw-bold small text-uppercase" style="font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px;">
-                                <i class="fa-solid fa-user-shield me-1"></i> {{ Auth::user()->name }}
+                                <i class="fa-solid fa-user-shield me-1"></i> {{ $activeUser->name }}
                             </span>
 
-                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                            <form action="{{ $isAdmin ? route('admin.logout') : route('logout') }}" method="POST" class="d-inline">
                                 @csrf
                                 <button type="submit" class="btn btn-p3r-danger btn-sm">
                                     <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
@@ -197,7 +206,7 @@
                                 </a>
                             </li>
                         @endif
-                    @endauth
+                    @endif
                 </ul>
             </div>
         </div>

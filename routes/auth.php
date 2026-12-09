@@ -11,18 +11,12 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController;
-use App\Http\Middleware\RedirectIfNotAdmin;
 
 Route::prefix('admin')->name('admin.')->group(function () {
     // Login & Logout
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-    // Dashboard dilindungi middleware
-    Route::get('/murids', function () {
-        return view('murids.index');
-    })->middleware(RedirectIfNotAdmin::class)->name('murids');
 });
 
 Route::middleware('guest')->group(function () {
