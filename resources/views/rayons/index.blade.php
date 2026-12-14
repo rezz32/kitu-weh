@@ -89,6 +89,7 @@
           <th>Nama Rayon</th>
           <th>Nama PS</th>
           <th>Nomor PS</th>
+          <th>Jumlah Murid</th>
           <th width="250px">Action</th>
         </tr>
       </thead>
@@ -99,6 +100,8 @@
                 <td>{{ $rayon->nama_rayon }}</td>
                 <td>{{ $rayon->ps}}</td>
                 <td>{{ $rayon->no_ps}}</td>
+                <td>{{ $rayon->murids_count}}</td>
+
                 <td>o
                   <form action="{{ route('rayons.destroy', $rayon->id) }}" method="POST">
                     <a class="btn btn-p3r-info btn-sm" href="{{ route('rayons.show', $rayon->id) }}">
@@ -117,7 +120,7 @@
             </tr>
         @empty
             <tr>
-                <td colspan="4" class="text-center">There are no data.</td>
+                <td colspan="3" class="text-center">There are no data.</td>
             </tr>
         @endforelse
       </tbody>
