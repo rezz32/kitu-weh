@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('rayons', function (Blueprint $table) {
             $table->id();
             $table->string('nama_rayon');
+            $table->string('ps');
+            $table->string('no_ps');
             $table->timestamps();
         });
     }

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('rombels', function (Blueprint $table) {
             $table->id();
             $table->string('nama_rombel');
+            $table->number('jumlah_murid_rombel');
             $table->timestamps();
         });
     }
