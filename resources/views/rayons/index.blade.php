@@ -42,6 +42,34 @@
                   @enderror
               </div>
 
+              <div class="mb-3">
+            <label for="inputNamaPS" class="form-label"><strong>Nama PS:</strong></label>
+            <input
+                type="text"
+                name="ps"
+                value="{{ old('ps') }}"
+                class="form-control @error('ps') is-invalid @enderror"
+                id="inputNamaPS"
+                placeholder="Nama PS">
+            @error('nama_rayon')
+                <div class="form-text text-danger">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="inputNoPS" class="form-label"><strong>No PS:</strong></label>
+            <input
+                type="number"
+                name="no_ps"
+                value="{{ old('no_ps') }}"
+                class="form-control @error('no_ps') is-invalid @enderror"
+                id="inputNoPS"
+                placeholder="No PS">
+            @error('no_ps')
+                <div class="form-text text-danger">{{ $message }}</div>
+            @enderror
+        </div>
+
             </div>
             <div class="modal-footer" style="border-top: 1px solid rgba(0, 229, 255, 0.3);">
               <button type="button" class="btn btn-p3r-secondary" data-bs-dismiss="modal">
@@ -59,6 +87,8 @@
         <tr>
           <th width="80px">No</th>
           <th>Nama Rayon</th>
+          <th>Nama PS</th>
+          <th>Nomor PS</th>
           <th width="250px">Action</th>
         </tr>
       </thead>
@@ -67,7 +97,9 @@
             <tr>
                 <td>{{ ($rayons->currentPage() - 1) * $rayons->perPage() + $loop->iteration }}</td>
                 <td>{{ $rayon->nama_rayon }}</td>
-                <td>
+                <td>{{ $rayon->ps}}</td>
+                <td>{{ $rayon->no_ps}}</td>
+                <td>o
                   <form action="{{ route('rayons.destroy', $rayon->id) }}" method="POST">
                     <a class="btn btn-p3r-info btn-sm" href="{{ route('rayons.show', $rayon->id) }}">
                       <i class="fa-solid fa-list"></i> Show
@@ -85,7 +117,7 @@
             </tr>
         @empty
             <tr>
-                <td colspan="3" class="text-center">There are no data.</td>
+                <td colspan="4" class="text-center">There are no data.</td>
             </tr>
         @endforelse
       </tbody>

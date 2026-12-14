@@ -62,6 +62,7 @@
         <tr>
           <th width="80px">No</th>
           <th>Nama Rombel</th>
+          <th>Total Murid</th>
           <th width="250px">Action</th>
         </tr>
       </thead>
@@ -70,6 +71,8 @@
             <tr>
                 <td>{{ ($rombels->currentPage() - 1) * $rombels->perPage() + $loop->iteration }}</td>
                 <td>{{ $rombel->nama_rombel }}</td>
+                <td>{{ $rombel->murids_count }}</td>
+
                 <td>
                   <form action="{{ route('rombels.destroy', $rombel->id) }}" method="POST">
                     
@@ -92,7 +95,7 @@
             </tr>
         @empty
             <tr>
-                <td colspan="3" class="text-center">There are no data.</td>
+                <td colspan="4" class="text-center">There are no data.</td>
             </tr>
         @endforelse
       </tbody>

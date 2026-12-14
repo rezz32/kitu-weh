@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('murids', function (Blueprint $table) {
             $table->id();
-            $table->integer('nis');
+            $table->string('nis');
             $table->string('nama');
             $table->foreignId('rombel_id')->constrained('rombels')->onDelete('cascade');
             $table->foreignId('rayon_id')->constrained('rayons')->onDelete('cascade');

@@ -27,6 +27,34 @@
             @enderror
         </div>
 
+        <div class="mb-3">
+            <label for="inputPS" class="form-label"><strong>Nama PS:</strong></label>
+            <input
+                type="text"
+                name="ps"
+                value="{{ old('ps', $rayon->ps) }}"
+                class="form-control @error('ps') is-invalid @enderror"
+                id="inputPS"
+                placeholder="Nama PS">
+            @error('ps')
+                <div class="form-text text-danger">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="inputNoPS" class="form-label"><strong>No PS:</strong></label>
+            <input
+                type="text"
+                name="no_ps"
+                value="{{ old('no_ps', $rayon->no_ps) }}"
+                class="form-control @error('no_ps') is-invalid @enderror"
+                id="inputNoPS"
+                placeholder="Nomor PS">
+            @error('no_ps')
+                <div class="form-text text-danger">{{ $message }}</div>
+            @enderror
+        </div>
+
         <button type="submit" class="btn btn-p3r-success"><i class="fa-solid fa-floppy-disk"></i> Submit</button>
     </form>
 

@@ -12,7 +12,7 @@ class RayonController extends Controller
      */
     public function index()
     {
-        $rayons = Rayon::latest()->paginate(5);
+        $rayons = Rayon::withCount('murids')->latest()->paginate(5);
         return view('rayons.index', compact('rayons'));
     }
 

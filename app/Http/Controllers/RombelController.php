@@ -9,7 +9,7 @@ class RombelController extends Controller
 {
     public function index()
     {
-        $rombels = Rombel::latest()->paginate(5);
+        $rombels = Rombel::withCount('murids')->latest()->paginate(5);
         return view('rombels.index', compact('rombels'));
     }
 
