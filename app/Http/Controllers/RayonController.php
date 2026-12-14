@@ -55,7 +55,7 @@ class RayonController extends Controller
      */
     public function update(Request $request, rayon $rayon)
     {
-        $request->validate(['nama_rayon' => 'required|string|max:255']);
+        
         $rayon->update($request->all());
         return redirect()->route('rayons.index')->with('success', 'Rayon updated successfully.');
     }

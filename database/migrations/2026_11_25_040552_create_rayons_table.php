@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('nama_rayon');
             $table->string('ps');
             $table->string('no_ps');
-            $table->string('jumlah_murid_rayon');
             $table->timestamps();
         });
     }
