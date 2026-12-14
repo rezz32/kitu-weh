@@ -2,25 +2,37 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Faker\Factory as Faker;
 
 class MuridSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
+    public function run()
     {
-        DB::table('murids')->insert([
-        	'nis' => '111123',
-            'nama' => 'Kafka',
-            'rombel_id' => '1',
-            'rayon_id' => '1',
-            'alamat' => 'Jerman',
-            'no_telp' => '02121212',
-            'jk' => 'laki-laki'
-        ]);
+        $faker = Faker::create('id_ID');
+
+        for ($i = 1; $i <= 3; $i++) {
+            DB::table('rombels')->insert([
+                'nama_rombel' => 'PPLG XI-' . $i,
+            ]);
+
+            DB::table('rayons')->insert([
+                'nama_rayon' => 'Rayon ' . $faker->city,
+            ]);
+        }
+
+        // insert data ke table pegawai menggunakan Faker
+        for ($i = 1; $i <= 5; $i++) {
+            DB::table('murids')->insert([
+                'nis' => $faker->numberBetween(100000, 999999),
+                'nama' => $faker->name,
+                'rombel_id' => rand(1, 3),
+                'rayon_id' => rand(1, 3),
+                'alamat' => $faker->address,
+                'no_telp' => $faker->phoneNumber,
+                'jk' => $faker->randomElement(['laki-laki', 'perempuan']),
+            ]);
+        }
     }
 }

@@ -22,7 +22,7 @@
                 name="nama_rombel"
                 class="form-control @error('nama_rombel') is-invalid @enderror"
                 id="inputNamaRombel"
-                placeholder="Enter Nama Rombel"
+                placeholder="Nama Rombel"
                 value="{{ old('nama_rombel') }}">
             @error('nama_rombel')
                 <div class="form-text text-danger">{{ $message }}</div>
